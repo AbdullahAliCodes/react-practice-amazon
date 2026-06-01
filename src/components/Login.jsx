@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useReducer } from "react";
 import { Link } from "react-router-dom";
 import AmazonLogo from "../assets/amazon-logo-large.png";
 
@@ -12,7 +12,15 @@ const Login = () => {
   const [formIsValid, setIsFormIsValid] = useState(false);
 
   useEffect(() => {
-    setIsFormIsValid(email.includes("@") && password.trim().length > 6);
+    const identifier = setTimeout(() => {
+      console.log(`set form to ${formIsValid}`);
+      setIsFormIsValid(email.includes("@") && password.trim().length > 6);
+    }, 500);
+
+    return () => {
+      console.log("CLEANUP");
+      clearTimeout(identifier);
+    };
   }, [email, password]);
 
   const emailChangeHandler = (e) => {

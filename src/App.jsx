@@ -1,16 +1,28 @@
-import "./App.css";
+import { useState, useEffect } from React;
 import { Routes, Route, Navigate } from "react-router-dom";
+
 import Home from "./components/Home";
 import Products from "./components/Products";
 import ProductDetails from "./components/ProductDetails";
 import Header from "./components/layout/Header";
-import Login from "./components/Login";
+import Login from "./components/Login-Reducer";
 import Cart from "./components/Cart";
 import Orders from "./components/Orders";
 import Prime from "./components/Prime";
 import NotFound from "./components/NotFound";
 
+import "./App.css";
+
 const App = () => {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const userInfo = localStorage.getItem("isLoggedIn");
+    if(userInfo === "1") {
+      setIsLoggedIn(true);
+    }
+  }, [])
+
   return (
     <>
       <Header />
